@@ -9,7 +9,7 @@ handle input errors, and get help text. The main function runs a loop to interac
 with the user and execute commands based on the input."""
 
 
-def parse_input(user_input: str): #parse user input, it splits the input into command and arguments, and returns them as a tuple
+def parse_input(user_input: str) -> tuple[str, list]: #parse user input, it splits the input into command and arguments, and returns them as a tuple
     cmd, *args = user_input.strip().split()
     cmd = cmd.strip().lower()
     return cmd, args
@@ -20,7 +20,7 @@ def input_error(func) -> Callable:
     ValueError, IndexError, KeyError, and PhoneFormatInvalid, returning appropriate error messages"""
 
 
-    def inner(*args, **kwargs):
+    def inner(*args, **kwargs) -> str:
         """inner function that executes the original function and handles exceptions, 
         it returns error messages based on the type of exception caught"""
 
@@ -170,7 +170,7 @@ def birthdays(args, book: AddressBook) -> str:
     return "\n".join(lines) #join the lines into a single string with newlines for display
 
 
-def main():
+def main() -> None:
     """main function for the assistant bot, it creates an instance of the AddressBook and runs a loop to interact with the user,
     it parses user input, executes commands based on the input, and handles errors using the input
     error decorator. The bot supports commands to add and change contacts, show phone numbers, show all contacts,

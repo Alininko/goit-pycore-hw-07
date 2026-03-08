@@ -1,7 +1,7 @@
 from datetime import datetime, timedelta, date
 
 
-def get_upcoming_birthdays(users):
+def get_upcoming_birthdays(users: list[dict[str, str]]) -> list[dict[str, str]]:
     """Based on a given list of ppl with birthdays, the function Returns a list of names and 
     birthday congratulation dates for the next 7 days.
     For birthdays falling on a weekend, congratulation date moves to the following Monday"""
@@ -14,6 +14,10 @@ def get_upcoming_birthdays(users):
     
     for user in users:
         birthday = datetime.strptime(user["birthday"], "%Y.%m.%d").date() #converting sttring into date
+
+        if birthday.month == 2 and birthday.day == 29: #if the birthday is on 29.02, we adjust it for non-leap years
+            birthday = date(birthday.year, 2, 28)
+
         birthday = date(today.year, birthday.month, birthday.day) #adjusting birthday date to current year for further comparison logic
 
         if birthday < today:
